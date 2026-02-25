@@ -22,7 +22,7 @@ class User extends Authenticatable
         'last_name',
         'email',
         'password',
-        'role'
+        'role_id'
     ];
 
     /**
@@ -46,5 +46,20 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function role(){
+        return $this->belongsTo(Role::class);
+    }
+
+    public function Adhesions(){
+        return $this->hasMany(Adhesion::class);
+    }
+
+    public function apayers(){
+        return $this->hasMany(Role::class);
+    }
+    public function Depensers(){
+        return $this->hasMany(Depenser::class);
     }
 }

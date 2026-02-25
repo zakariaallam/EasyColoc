@@ -1,44 +1,84 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ config('app.name', 'EasyColoc') }}</title>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-        {{-- tailwind --}}
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<div class="flex h-screen">
 
-        <!-- Scripts -->
-        {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-900 text-white flex flex-col">
 
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button class="bg-indigo-300 p-3">logout</button>
-                    </form>
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+        <div class="p-4 text-xl font-bold border-b border-gray-700">
+            EasyColoc
         </div>
-    </body>
+
+        <nav class="flex-1 p-4 space-y-2">
+
+            <a href="{{ route('dashboard') }}" class="block p-2 rounded hover:bg-gray-700">
+                Dashboard
+            </a>
+
+            <a href="{{ route('colocation') }}" class="block p-2 rounded hover:bg-gray-700">
+                Colocations
+            </a>
+
+            <a href="#" class="block p-2 rounded hover:bg-gray-700">
+                Expenses
+            </a>
+
+            <a href="#" class="block p-2 rounded hover:bg-gray-700">
+                Settlements
+            </a>
+    
+            @if(auth()->user()->role == 'admin')
+            <a href="#" class="block p-2 rounded hover:bg-gray-700 text-red-400">
+                Admin
+            </a>
+            @endif
+
+        </nav>
+
+        <form method="POST" action="{{ route('logout') }}" class="p-4 border-t border-gray-700">
+            @csrf
+            <button class="w-full bg-red-500 py-2 rounded">Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto">
+
+        <!-- Header -->
+        @isset($header)
+        <header class="bg-white shadow p-4">
+            {{ $header }}
+        </header>
+        @endisset
+
+        <!-- Main -->
+        <main class="p-6">
+            {{ $slot }}
+        </main>
+
+    </div>
+     
+</div>
+<script>
+function openModal() {
+    document.getElementById('expenseModal').classList.remove('hidden');
+    document.getElementById('expenseModal').classList.add('flex');
+}
+
+function closeModal() {
+    document.getElementById('expenseModal').classList.add('hidden');
+    document.getElementById('expenseModal').classList.remove('flex');
+}
+</script>
+</body>
 </html>

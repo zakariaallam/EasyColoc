@@ -1,85 +1,172 @@
 <x-app-layout>
 
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Dashboard
-        </h2>
-    </x-slot>
+<div class="p-6 bg-gray-100 min-h-screen">
 
-    <div class="p-6">
+    <!-- Alert -->
+    <div class="bg-green-100 text-green-700 p-3 rounded mb-6">
+        ✔ Catégorie ajoutée.
+    </div>
+    <!-- Top Stats -->
+    <div class="grid grid-cols-2 gap-6 mb-6">
 
-        <!-- Stats -->
-        <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="bg-white p-6 rounded-xl shadow flex items-center justify-between">
+            <div>
+                <p class="text-gray-500">Mon score réputation</p>
+                <h2 class="text-3xl font-bold">0</h2>
+            </div>
+            <div class="bg-green-100 p-3 rounded-full">
+                💳
+            </div>
+        </div>
 
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="text-gray-500">Colocations</h3>
-                <p class="text-2xl font-bold">5</p>
+        <div class="bg-white p-6 rounded-xl shadow flex items-center justify-between">
+            <div>
+                <p class="text-gray-500">Dépenses Globales (Feb)</p>
+                <h2 class="text-3xl font-bold">389,00 €</h2>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-full">
+                🛒
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="grid grid-cols-3 gap-6">
+
+        <!-- LEFT -->
+        <div class="col-span-2">
+
+            <!-- Title -->
+            <div class="flex justify-between mb-4">
+                <h2 class="text-lg font-bold">Dépenses récentes</h2>
+                <a href="#" class="text-blue-500">Voir tout</a>
             </div>
 
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="text-gray-500">Members</h3>
-                <p class="text-2xl font-bold">12</p>
-            </div>
+            <!-- Table -->
+            <div class="bg-white rounded-xl shadow p-4">
 
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="text-gray-500">Dépenses</h3>
-                <p class="text-2xl font-bold">8,500 DH</p>
-            </div>
+                <table class="w-full text-sm">
 
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="text-gray-500">Balance</h3>
-                <p class="text-2xl font-bold text-green-500">+1,200 DH</p>
+                    <thead>
+                        <tr class="text-gray-400 text-left border-b">
+                            <th class="p-2">Titre / Catégorie</th>
+                            <th class="p-2">Payeur</th>
+                            <th class="p-2">Montant</th>
+                            <th class="p-2">Coloc</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr class="border-b">
+                            <td class="p-2">
+                                <p class="font-semibold">facture wifi</p>
+                                <span class="text-gray-400 text-xs">Internet</span>
+                            </td>
+                            <td class="p-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">A</span>
+                            </td>
+                            <td class="p-2 font-bold">90,00 €</td>
+                            <td class="p-2 text-gray-400">coloc 1</td>
+                        </tr>
+
+                        <tr class="border-b">
+                            <td class="p-2">
+                                <p class="font-semibold">facture electricité</p>
+                                <span class="text-gray-400 text-xs">Electricité</span>
+                            </td>
+                            <td class="p-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">U</span>
+                            </td>
+                            <td class="p-2 font-bold">50,00 €</td>
+                            <td class="p-2 text-gray-400">coloc 1</td>
+                        </tr>
+
+                        <tr>
+                            <td class="p-2">
+                                <p class="font-semibold">facture internet</p>
+                                <span class="text-gray-400 text-xs">Internet</span>
+                            </td>
+                            <td class="p-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">U</span>
+                            </td>
+                            <td class="p-2 font-bold">249,00 €</td>
+                            <td class="p-2 text-gray-400">coloc 2</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
             </div>
 
         </div>
 
-        <!-- Table -->
-        <div class="bg-white rounded shadow p-4">
+        <!-- RIGHT SIDEBAR -->
+        <div class="space-y-6">
 
-            <div class="flex justify-between mb-4">
-                <h2 class="text-lg font-bold">Recent Expenses</h2>
+            <!-- Members -->
+            <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-5 rounded-xl shadow">
 
-                <button class="bg-blue-500 text-white px-4 py-2 rounded">
-                    + Add Expense
-                </button>
+                <div class="flex justify-between mb-2">
+                    <h3 class="font-bold">Membres de la coloc</h3>
+                    <span class="text-xs bg-white text-blue-800 px-2 py-1 rounded">ACTIFS</span>
+                </div>
+
+                <p class="text-sm">user 2 (Owner)</p>
+
+                <p class="text-right text-green-400 font-bold mt-2">0</p>
+
             </div>
 
-            <table class="w-full text-left">
+            <!-- Categories -->
+            <div class="bg-white p-5 rounded-xl shadow">
 
-                <thead class="border-b">
-                    <tr>
-                        <th class="p-2">Title</th>
-                        <th class="p-2">Category</th>
-                        <th class="p-2">Amount</th>
-                        <th class="p-2">Date</th>
-                        <th class="p-2">Payer</th>
-                    </tr>
-                </thead>
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Catégories</h3>
 
-                <tbody>
+                    <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                        + Ajouter
+                    </button>
+                </div>
 
-                    <tr class="border-b">
-                        <td class="p-2">Electricity</td>
-                        <td class="p-2">Bills</td>
-                        <td class="p-2 text-red-500">-300 DH</td>
-                        <td class="p-2">01/02/2026</td>
-                        <td class="p-2">Zakaria</td>
-                    </tr>
+                <!-- List -->
+                <div class="space-y-3">
 
-                    <tr class="border-b">
-                        <td class="p-2">Internet</td>
-                        <td class="p-2">Bills</td>
-                        <td class="p-2 text-red-500">-200 DH</td>
-                        <td class="p-2">03/02/2026</td>
-                        <td class="p-2">Yassine</td>
-                    </tr>
+                    <div class="flex justify-between items-center">
+                        <span>🏷 cat</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
 
-                </tbody>
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Courses</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
 
-            </table>
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Electricité</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Internet</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Loyer</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
+
+</div>
 
 </x-app-layout>
