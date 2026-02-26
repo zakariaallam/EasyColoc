@@ -73,11 +73,20 @@
 function openModal() {
     document.getElementById('expenseModal').classList.remove('hidden');
     document.getElementById('expenseModal').classList.add('flex');
+
+}
+function openModalEmail() {
+    document.getElementById('memberModal').classList.remove('hidden');
+    document.getElementById('memberModal').classList.add('flex');
 }
 
 function closeModal() {
     document.getElementById('expenseModal').classList.add('hidden');
     document.getElementById('expenseModal').classList.remove('flex');
+}
+function closeModalEmail() {
+    document.getElementById('memberModal').classList.add('hidden');
+    document.getElementById('memberModal').classList.remove('flex');
 }
 </script>
 </body>

@@ -11,8 +11,8 @@
     </div>
 
     <div class="grid grid-cols-3 gap-4">
-
-        <a href="{{ route('colocation.show',1) }}">
+        @foreach(auth()->user()->adhesions as $adhesion)
+        <a href="{{ route('colocation.show',$adhesion->colocation->id) }}">
             <div class="bg-white rounded shadow overflow-hidden 
                         transition duration-300 
                         hover:shadow-xl hover:scale-60 
@@ -20,8 +20,8 @@
 
                 <div class="p-4">
 
-                    <h3 class="font-bold">Appartement Casa</h3>
-                    <p class="text-gray-500">Casablanca</p>
+                    <h3 class="font-bold">{{ $adhesion->colocation->titel }}</h3>
+                    <p class="text-gray-500">{{ $adhesion->colocation->description }}</p>
 
                     <p class="text-green-500 font-bold mt-2">
                         2500 DH
@@ -35,10 +35,11 @@
 
             </div>
         </a>
+        @endforeach
 
     </div>
 
-<!-- MODAL BACKDROP -->
+<!-- MODAL Colocation -->
 <div id="expenseModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
 
     <!-- MODAL -->

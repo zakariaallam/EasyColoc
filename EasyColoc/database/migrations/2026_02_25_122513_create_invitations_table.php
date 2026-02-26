@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('colocation_id')->constrained();
             $table->string('email');
-            $table->string('token');
+            $table->string('token')->unique();
             $table->string('status');
-            $table->date('expires_at');
+            $table->date('expires_at')->nullable();
             $table->timestamps();
         });
     }

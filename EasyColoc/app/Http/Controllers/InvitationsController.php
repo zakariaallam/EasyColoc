@@ -2,59 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\InvitationMail;
+use App\Models\Adhesion;
+use App\Models\Colocation;
 use App\Models\invitations;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class InvitationsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    
+    public function index($token)
     {
-        //
+        return view('emails.invetation',compact('token'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+   
+    public function sendInvitation(Request $request , $id)
     {
-        //
+        $request->validate([
+            'email' => 'required|email'
+        ]);
+
+        $token = Str::uuid();
+
+        invitations::create([
+            'colocation_id' => $id,
+            'email' => $request->email,
+            'token' => $token,
+            'status' => 'panding'
+        ]);
+
+        Mail::to($request->email)->send(new InvitationMail($token));
+
+        return back()->with('success','invetation envoivey !! code : '. $token);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+   public function Invitationaccept( $token){
+      $invitation = invitations::where('token',$token)->firstOrFail();
+      if(!$invitation){
+         return back()->with('error','invitation fail');
+      }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(invitations $invitations)
-    {
-        //
-    }
+      $colocation = $invitation->colocation;
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(invitations $invitations)
-    {
-        //
-    }
+        Adhesion::create([
+            'colocation_id' => $colocation->id,
+            'user_id' => Auth::user()->id,
+            'role' => 'member',
+            'joined_at' => now()
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, invitations $invitations)
-    {
-        //
-    }
-
+        return redirect()->route('colocation.show',$colocation);
+   }
     /**
      * Remove the specified resource from storage.
      */
