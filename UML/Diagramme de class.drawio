@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Page-1" id="Nq3XfAoO0nSVfrggWY8o">
-        <mxGraphModel dx="1068" dy="1545" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1088" dy="1594" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -131,7 +131,7 @@
                     <mxGeometry y="78" width="200" height="50" as="geometry"/>
                 </mxCell>
                 <mxCell id="9wS1EGkeo7bE_lfeiLhJ-56" value="&lt;span style=&quot;color: rgba(0, 0, 0, 0.88); font-family: &amp;quot;Nunito Sans&amp;quot;, &amp;quot;sans-serif&amp;quot;; font-size: 14px; text-align: start; background-color: rgb(255, 255, 255);&quot;&gt;invitations &lt;/span&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-                    <mxGeometry x="550" y="501" width="239" height="168" as="geometry"/>
+                    <mxGeometry x="643" y="530" width="239" height="168" as="geometry"/>
                 </mxCell>
                 <mxCell id="9wS1EGkeo7bE_lfeiLhJ-57" value="+ id: int&lt;div&gt;+ email: string&lt;/div&gt;&lt;div&gt;+ token: string&lt;/div&gt;&lt;div&gt;+ status (pending / accepted / refused)&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ expires_at: date&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="9wS1EGkeo7bE_lfeiLhJ-56" vertex="1">
                     <mxGeometry y="26" width="239" height="84" as="geometry"/>
@@ -209,10 +209,10 @@
                     <mxGeometry x="870" y="327" width="40" height="20" as="geometry"/>
                 </mxCell>
                 <mxCell id="3" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;*&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
-                    <mxGeometry x="647" y="486" width="40" height="20" as="geometry"/>
+                    <mxGeometry x="735" y="513" width="40" height="20" as="geometry"/>
                 </mxCell>
                 <mxCell id="4" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;1&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
-                    <mxGeometry x="643" y="421" width="40" height="20" as="geometry"/>
+                    <mxGeometry x="660" y="421" width="40" height="20" as="geometry"/>
                 </mxCell>
                 <mxCell id="5" value="" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1.002;exitY=0.868;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="9wS1EGkeo7bE_lfeiLhJ-20" target="9wS1EGkeo7bE_lfeiLhJ-18">
                     <mxGeometry width="50" height="50" relative="1" as="geometry">

@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Colocation extends Model
 {
-    public function adhesion(){
-        return $this->belongsTo(Adhesion::class);
+    protected $fillable = ['titel','description','status'];
+    public function adhesions(){
+        return $this->hasMany(Adhesion::class);
     }
     public function depenser(){
         return $this->belongsTo(Depenser::class);

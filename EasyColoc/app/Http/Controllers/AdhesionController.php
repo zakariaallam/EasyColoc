@@ -12,7 +12,7 @@ class AdhesionController extends Controller
      */
     public function index()
     {
-        return view('colocations.index');
+        
     }
 
     /**
@@ -36,7 +36,7 @@ class AdhesionController extends Controller
      */
     public function show(Adhesion $adhesion)
     {
-        return view('colocations.show');
+        
     }
 
     /**

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Adhesion extends Model
 {
+    protected $fillable = ['user_id','colocation_id','role','joined_at'];
     public function user(){
         return $this->belongsTo(User::class);
     }

@@ -43,7 +43,7 @@ class RegisteredUserController extends Controller
             'last_name' => $request->last_name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role_id' => User::exists()? 1 : 2
+            'role_id' => User::exists()? 2 : 1
         ]);
 
         event(new Registered($user));

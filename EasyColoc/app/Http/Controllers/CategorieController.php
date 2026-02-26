@@ -20,7 +20,7 @@ class CategorieController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
@@ -28,7 +28,13 @@ class CategorieController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'titel' => 'required|string'
+        ]);
+
+        Categorie::create([
+            'name' => $request->titel
+        ]);
     }
 
     /**

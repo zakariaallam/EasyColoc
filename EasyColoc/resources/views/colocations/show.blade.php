@@ -1,21 +1,20 @@
 <x-app-layout>
-
 <div class="p-6 bg-gray-100 min-h-screen">
 
     <!-- HEADER -->
     <div class="flex justify-between items-center mb-6">
 
-        <h1 class="text-2xl font-bold">COLOC 2</h1>
+        <h1 class="text-2xl font-bold">{{ $colocation->titel }}</h1>
 
         <div class="flex items-center gap-3">
 
             <div class="text-right">
-                <p class="text-sm font-semibold">USER 1</p>
+                <p class="text-sm font-semibold">{{ auth()->user()->first_name }}</p>
                 <span class="text-green-500 text-xs">EN LIGNE</span>
             </div>
 
             <div class="w-10 h-10 bg-blue-600 text-white flex items-center justify-center rounded-full">
-                U
+                {{ strtoupper(substr(auth()->user()->first_name, 0, 1)) }}
             </div>
 
         </div>
@@ -135,7 +134,24 @@
                 </div>
 
                 <!-- MEMBER -->
-                <div class="flex justify-between items-center mb-3">
+                @foreach($colocation->adhesions as $adhesions)
+                   <div class="flex justify-between items-center">
+
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
+                            {{ strtoupper(substr($adhesions->user->first_name, 0, 1)) }}
+                        </div>
+                        <div>
+                            <span>{{ $adhesions->user->first_name }}</span>
+                            <p class="text-xs text-yellow-300">{{ $adhesions->role }}</p>
+                        </div>
+                    </div>
+
+                    <span class="text-red-300">-1</span>
+
+                </div>
+                @endforeach
+                {{-- <div class="flex justify-between items-center mb-3">
 
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
@@ -146,9 +162,9 @@
 
                     <span class="text-red-300">-1</span>
 
-                </div>
+                </div> --}}
 
-                <div class="flex justify-between items-center">
+                {{-- <div class="flex justify-between items-center">
 
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
@@ -162,7 +178,7 @@
 
                     <span class="text-red-300">-1</span>
 
-                </div>
+                </div> --}}
 
             </div>
 

@@ -52,7 +52,7 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
-    public function Adhesions(){
+    public function adhesions(){
         return $this->hasMany(Adhesion::class);
     }
 

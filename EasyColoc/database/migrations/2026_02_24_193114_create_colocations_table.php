@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('colocations', function (Blueprint $table) {
             $table->id();
             $table->string('titel');
-            $table->date('description');
+            $table->text('description')->nullable();
             $table->string('status');
             $table->timestamps();
         });

@@ -3,9 +3,9 @@
 <div class="p-6 bg-gray-100 min-h-screen">
 
     <!-- Alert -->
-    <div class="bg-green-100 text-green-700 p-3 rounded mb-6">
+    {{-- <div class="bg-green-100 text-green-700 p-3 rounded mb-6">
         ✔ Catégorie ajoutée.
-    </div>
+    </div> --}}
     <!-- Top Stats -->
     <div class="grid grid-cols-2 gap-6 mb-6">
 
@@ -126,14 +126,13 @@
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="font-bold">Catégories</h3>
 
-                    <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                    <button onclick="openModal()" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
                         + Ajouter
                     </button>
                 </div>
 
                 <!-- List -->
                 <div class="space-y-3">
-
                     <div class="flex justify-between items-center">
                         <span>🏷 cat</span>
                         <button class="text-red-500">🗑</button>
@@ -168,5 +167,51 @@
     </div>
 
 </div>
+<!-- MODAL BACKDROP -->
+<div id="expenseModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
 
+    <!-- MODAL -->
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-lg p-6 relative">
+
+        <!-- TITLE -->
+        <h2 class="text-2xl font-bold mb-6">Nouvelle dépense</h2>
+
+        <!-- FORM -->
+        <form action="{{ route('categorie.store') }}" method="POST">
+            @csrf
+
+            <!-- TITLE -->
+            <div class="mb-4">
+                <label class="block text-sm mb-1">Categorie Name</label>
+                <input type="text" name="title" 
+                    class="w-full border rounded p-2"
+                    placeholder="facture internet">
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex justify-end gap-3">
+
+                <button type="button" onclick="closeModal()" 
+                    class="text-gray-500">
+                    Annuler
+                </button>
+
+                <button type="submit" 
+                    class="bg-blue-600 text-white px-4 py-2 rounded">
+                    Enregistrer la dépense
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- CLOSE ICON -->
+        <button onclick="closeModal()" 
+            class="absolute top-3 right-3 text-gray-400">
+            ✕
+        </button>
+
+    </div>
+
+</div>
 </x-app-layout>

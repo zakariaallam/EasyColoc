@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained();
             $table->foreignId('colocation_id')->constrained();
             $table->string('role');
-            $table->date('joined_at ');
-            $table->date('left_at');
+            $table->date('joined_at')->nullable();
+            $table->date('left_at')->nullable();
             $table->timestamps();
         });
     }

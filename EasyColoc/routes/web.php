@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\AdhesionController;
+use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\ColocationController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Categorie;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,8 +22,11 @@ Route::middleware('auth')->group(function () {
 });
 
 // colocation 
-Route::get('/colocation',[AdhesionController::class,'index'])->middleware(['auth', 'verified'])->name('colocation');
-Route::get('/colocation/{id}',[AdhesionController::class,'show'])->middleware(['auth', 'verified'])->name('colocation.show');
-Route::post('/colocation/{id}',[AdhesionController::class,'store'])->middleware(['auth', 'verified'])->name('colocation.store');
+Route::get('/colocation',[ColocationController::class,'index'])->middleware(['auth', 'verified'])->name('colocation');
+Route::get('/colocation/{colocation}',[ColocationController::class,'show'])->middleware(['auth', 'verified'])->name('colocation.show');
+Route::post('/colocation',[ColocationController::class,'store'])->middleware(['auth', 'verified'])->name('colocation.store');
+
+// Categorie
+Route::get('categorie',[CategorieController::class,'store'])->middleware(['auth', 'verified'])->name('categorie.store');
 
 require __DIR__.'/auth.php';

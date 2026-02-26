@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Adhesion;
 use App\Models\Colocation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ColocationController extends Controller
 {
@@ -12,7 +14,7 @@ class ColocationController extends Controller
      */
     public function index()
     {
-        //
+        return view('colocations.index');
     }
 
     /**
@@ -28,7 +30,25 @@ class ColocationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'title' => 'required|string',
+            'description' => 'nullable|string' 
+        ]);
+
+        $colocation = Colocation::create([
+            'titel' => $request->title,
+            'description' => $request->description,
+            'status' => 'Active'
+        ]);
+
+        Adhesion::create([
+            'colocation_id' => $colocation->id,
+            'user_id' => Auth::user()->id,
+            'role' => 'owner',
+            'joined_at' => now()
+        ]);
+
+        return redirect()->route('colocation.show',$colocation);
     }
 
     /**
@@ -36,7 +56,7 @@ class ColocationController extends Controller
      */
     public function show(Colocation $colocation)
     {
-        //
+        return view('colocations.show',compact('colocation'));
     }
 
     /**
