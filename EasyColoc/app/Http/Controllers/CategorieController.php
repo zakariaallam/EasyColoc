@@ -14,27 +14,19 @@ class CategorieController extends Controller
     {
         //
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+   
+    public function store(Request $request , $id)
     {
         $request->validate([
-            'titel' => 'required|string'
+            'name' => 'required|string|max:20'
         ]);
 
         Categorie::create([
-            'name' => $request->titel
+            'name' => $request->name,
+            'colocation_id' => $id
         ]);
+
+        return back()->with('success','ctegorie created');
     }
 
     /**

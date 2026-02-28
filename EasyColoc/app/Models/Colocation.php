@@ -10,10 +10,13 @@ class Colocation extends Model
     public function adhesions(){
         return $this->hasMany(Adhesion::class);
     }
-    public function depenser(){
-        return $this->belongsTo(Depenser::class);
+    public function depensers(){
+        return $this->hasMany(Depenser::class);
     }
     public function invitations(){
         return $this->hasMany(invitations::class);
+    }
+    public function categories(){
+        return $this->hasMany(Categorie::class);
     }
 }

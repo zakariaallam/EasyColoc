@@ -8,27 +8,23 @@
         <h2 class="text-2xl font-bold mb-6">send Invitation</h2>
 
         <!-- FORM -->
-        <form action="{{ route('send.invitation',$colocation->id) }}" method="POST">
+        <form action="{{ route('send.invitation', $colocation->id) }}" method="POST">
             @csrf
 
             <!-- TITLE -->
             <div class="mb-4">
                 <label class="block text-sm mb-1">Email</label>
-                <input type="email" name="email" 
-                    class="w-full border rounded p-2"
-                    placeholder="facture internet">
+                <input type="email" name="email" class="w-full border rounded p-2" placeholder="facture internet">
             </div>
 
             <!-- ACTIONS -->
             <div class="flex justify-end gap-3">
 
-                <button type="button" onclick="closeModalEmail()" 
-                    class="text-gray-500">
+                <button type="button" onclick="closeModalEmail()" class="text-gray-500">
                     Annuler
                 </button>
 
-                <button type="submit" 
-                    class="bg-blue-600 text-white px-4 py-2 rounded">
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
                     send invetation
                 </button>
 
@@ -37,8 +33,7 @@
         </form>
 
         <!-- CLOSE ICON -->
-        <button onclick="closeModalEmail()" 
-            class="absolute top-3 right-3 text-gray-400">
+        <button onclick="closeModalEmail()" class="absolute top-3 right-3 text-gray-400">
             ✕
         </button>
 

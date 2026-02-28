@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('apayers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('apayer_id')->constrained();
+            $table->foreignId('depenser_id')->constrained();
+            $table->foreignId('user_id')->constrained();
             $table->double('montant');
             $table->string('status');
             $table->timestamps();

@@ -3,21 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Adhesion;
+use App\Models\Colocation;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdhesionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index()
     {
-        
+        $adhesionAll = Adhesion::all();
+        $AllUsers = User::all()->count();
+        $AllColocation = Colocation::all()->count();
+
+        return view('admin.dashboard',compact('adhesionAll','AllUsers','AllColocation'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create()
     {
         //

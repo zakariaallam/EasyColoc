@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class apayer extends Model
 {
+    protected $fillable = ['montant','status','user_id','depenser_id'];
+
     public function user(){
         return $this->belongsTo(User::class);
 
     }
     
-    public function depenses(){
-        return $this->hasMany(Depenser::class);
+    public function depenser(){
+        return $this->belongsTo(Depenser::class);
     }
 }

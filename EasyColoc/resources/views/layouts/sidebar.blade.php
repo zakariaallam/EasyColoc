@@ -23,7 +23,8 @@
                 Settlements
             </a>
 
-            @if(auth()->user()->role)
+            @dd(auth()->user()->role)
+            @if(auth()->user()->role->name === 'admin')
             <a href="#" class="block p-2 rounded hover:bg-gray-700 text-red-400">
                 Admin
             </a>

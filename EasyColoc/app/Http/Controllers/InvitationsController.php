@@ -6,6 +6,7 @@ use App\Mail\InvitationMail;
 use App\Models\Adhesion;
 use App\Models\Colocation;
 use App\Models\invitations;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -25,6 +26,12 @@ class InvitationsController extends Controller
         $request->validate([
             'email' => 'required|email'
         ]);
+        $user= User::where('email',$request->email)->first();
+
+        $incolocation = Adhesion::where('user_id',$user->id)->whereNull('left_at')->exists();
+        if($incolocation){
+            return back()->with('error','this email is alredy in colocation');
+        }
 
         $token = Str::uuid();
 

@@ -1,10 +1,25 @@
 <x-app-layout>
-        <!-- Alert -->
-    @if(session('success'))
-    <div class="bg-green-100 text-green-700 p-3 rounded mb-6">
-        {{ session('success') }}
-    </div>
+    <!-- Alert -->
+    @if (session('success'))
+        <div class="bg-green-100 text-green-700 p-3 rounded mb-6">
+            {{ session('success') }}
+        </div>
     @endif
+    @if (session('error'))
+        <div class="bg-red-100 text-red-700 p-3 rounded mb-6">
+            {{ session('error') }}
+        </div>
+    @endif
+    @if ($errors->any())
+        <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+            <ul class="list-disc pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="p-6 bg-gray-100 min-h-screen">
 
         <!-- HEADER -->
@@ -30,9 +45,12 @@
         <!-- ACTIONS -->
         <div class="flex justify-end gap-3 mb-6">
 
-            <button class="bg-red-100 text-red-500 px-4 py-2 rounded">
-                Quitter
-            </button>
+            <form action="{{ route('colocation.quitter', $colocation) }}" method="POST">
+                @csrf
+                <button class="bg-red-100 text-red-500 px-4 py-2 rounded">
+                    Quitter
+                </button>
+            </form>
 
             <a href="#" class="bg-gray-800 text-white px-4 py-2 rounded">
                 ← Retour
@@ -79,28 +97,30 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        @foreach ($colocation->depensers as $depenser)
+                            <tbody>
 
-                            <tr>
-                                <td class="p-2">
-                                    <p class="font-semibold">facture internet</p>
-                                    <span class="text-gray-400 text-xs">Internet</span>
-                                </td>
+                                <tr>
+                                    <td class="p-2">
+                                        <p class="font-semibold">{{ $depenser->titel }}</p>
+                                        <span class="text-gray-400 text-xs">{{ $depenser->categorie->name }}</span>
+                                    </td>
 
-                                <td class="p-2">
-                                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">
-                                        U
-                                    </span>
-                                </td>
+                                    <td class="p-2">
+                                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">
+                                            {{ $depenser->user->first_name }}
+                                        </span>
+                                    </td>
 
-                                <td class="p-2 font-bold">249,00 €</td>
+                                    <td class="p-2 font-bold">{{ $depenser->montant }}</td>
 
-                                <td class="p-2">
-                                    <button class="text-red-500">🗑</button>
-                                </td>
-                            </tr>
+                                    <td class="p-2">
+                                        <button class="text-red-500">🗑</button>
+                                    </td>
+                                </tr>
 
-                        </tbody>
+                            </tbody>
+                        @endforeach
 
                     </table>
 
@@ -110,23 +130,30 @@
 
             <!-- RIGHT -->
             <div class="space-y-6">
-
                 <!-- WHO OWES WHO -->
                 <div class="bg-white p-5 rounded-xl shadow">
 
                     <h3 class="font-bold mb-3">Qui doit à qui ?</h3>
 
-                    <div class="bg-gray-100 p-4 rounded flex justify-between items-center">
+                    @foreach ($colocation->depensers as $depenser)
+                        @foreach ($depenser->apayers as $apayer)
+                            @if ($depenser->user_id != $apayer->user_id && $apayer->status == 'pending' && $apayer->user_id == auth()->id())
+                                <div class="bg-gray-100 p-4 rounded flex justify-between items-center">
 
-                        <span class="text-sm">user 2 ➜ user 1</span>
+                                    <span class="text-sm">{{ $depenser->user->first_name }} ➜
+                                        {{ $apayer->user->first_name }}</span>
 
-                        <span class="text-green-500 font-bold text-lg">
-                            124,50 €
-                        </span>
+                                    <span class="text-red-500 font-bold text-lg">
+                                        {{ $apayer->montant }}
+                                    </span>
 
-                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                    @endforeach
 
                 </div>
+
 
                 <!-- MEMBERS -->
                 <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-5 rounded-xl shadow">
@@ -140,21 +167,23 @@
 
                     <!-- MEMBER -->
                     @foreach ($colocation->adhesions as $adhesions)
-                        <div class="flex justify-between items-center">
+                        @if ($adhesions->left_at == null)
+                            <div class="flex justify-between items-center">
 
-                            <div class="flex items-center gap-2">
-                                <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
-                                    {{ strtoupper(substr($adhesions->user->first_name, 0, 1)) }}
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
+                                        {{ strtoupper(substr($adhesions->user->first_name, 0, 1)) }}
+                                    </div>
+                                    <div>
+                                        <span>{{ $adhesions->user->first_name }}</span>
+                                        <p class="text-xs text-yellow-300">{{ $adhesions->role }}</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <span>{{ $adhesions->user->first_name }}</span>
-                                    <p class="text-xs text-yellow-300">{{ $adhesions->role }}</p>
-                                </div>
+
+                                <span class="text-red-300">-1</span>
+
                             </div>
-
-                            <span class="text-red-300">-1</span>
-
-                        </div>
+                        @endif
                     @endforeach
 
                     <button onclick="openModalEmail()"
@@ -163,12 +192,60 @@
                     </button>
                 </div>
 
+                <!-- Categories -->
+                <div class="bg-white p-5 rounded-xl shadow">
+
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold">Catégories</h3>
+
+                        @if (auth()->user()->adhesions()->where('colocation_id', $colocation->id)->where('role', 'owner')->whereNull('left_at')->exists())
+                            <button onclick="openModalCategorie()"
+                                class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                                + Ajouter
+                            </button>
+                        @endif
+                    </div>
+
+                    <!-- List -->
+                    <div class="space-y-3 ">
+                        @foreach ($colocation->categories as $categorie)
+                            <div class="flex justify-between items-center">
+                                <span>🏷 {{ $categorie->name }}</span>
+                                <button class="text-red-500">🗑</button>
+                            </div>
+                        @endforeach
+
+                        {{-- <div class="flex justify-between items-center">
+                        <span>🏷 Courses</span>
+                        <button class="text-red-500">🗑</button>
+                    </div> --}}
+
+                        {{-- <div class="flex justify-between items-center">
+                        <span>🏷 Electricité</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Internet</span>
+                        <button class="text-red-500">🗑</button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span>🏷 Loyer</span>
+                        <button class="text-red-500">🗑</button>
+                    </div> --}}
+
+                    </div>
+
+
+                </div>
+
+
             </div>
 
         </div>
 
-    </div>
-
-    @include('colocations.modal',['colocation' => $colocation])
-    @include('colocations.memberModal', ['colocation' => $colocation])
+        @include('colocations.modal', ['colocation' => $colocation])
+        @include('colocations.memberModal', ['colocation' => $colocation])
+        @include('colocations.categorieModal', ['colocation' => $colocation])
 </x-app-layout>

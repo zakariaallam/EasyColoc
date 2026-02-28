@@ -4,8 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Adhesion;
 use App\Models\Colocation;
+use App\Models\Apayer;
+use App\Models\Reputation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
+use function Symfony\Component\Clock\now;
 
 class ColocationController extends Controller
 {
@@ -34,6 +38,10 @@ class ColocationController extends Controller
             'title' => 'required|string',
             'description' => 'nullable|string' 
         ]);
+
+        if(Adhesion::where('user_id',Auth::user()->id)->whereNull('left_at')->exists()){
+            return back()->with('error'," you can't create colocation" );
+        }
 
         $colocation = Colocation::create([
             'titel' => $request->title,
@@ -72,7 +80,26 @@ class ColocationController extends Controller
      */
     public function update(Request $request, Colocation $colocation)
     {
-        //
+        $adhesion = Adhesion::where('colocation_id',$colocation->id)->where('user_id',Auth::user()->id)->first();
+        $hasDete = Apayer::where('user_id',$adhesion->user_id)->where('status','pending')->exists();
+
+        if($adhesion->role == 'owner' && $hasDete){
+            return redirect()->route('colocation')->with('error','Vous avez deja a dettes !');
+        }
+
+        if($adhesion->role == 'member' ){
+            Reputation::create([
+                'user_id' => Auth::user()->id,
+                'reputation' => $hasDete? -1 : 1
+            ]);
+        }
+
+        
+        $adhesion->left_at = now();
+        $adhesion->save();
+
+
+        return redirect()->route('colocation');
     }
 
     /**

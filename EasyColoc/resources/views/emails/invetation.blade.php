@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Invitation Colocation</title>
@@ -7,10 +8,11 @@
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100 flex items-center justify-center h-screen">
 
     <div class="text-center">
-        
+
         <!-- Logo -->
         <h1 class="text-2xl font-bold text-indigo-600 mb-6">
             EasyColoc
@@ -18,7 +20,7 @@
 
         <!-- Card -->
         <div class="bg-white p-8 rounded-2xl shadow-md w-80">
-            
+
             <!-- Icon -->
             <div class="w-14 h-14 mx-auto bg-indigo-500 text-white flex items-center justify-center rounded-xl mb-4">
                 📩
@@ -39,26 +41,26 @@
             </p>
 
             <!-- Buttons -->
-            <form action="{{ route('invitation.accept',$token) }}" method="POST">
+            <form action="{{ route('invitation.accept', $token) }}" method="POST">
                 @csrf
-            <div class="mt-6 space-y-3">
+                <div class="mt-6 space-y-3">
 
-                <!-- Accept -->
-                <button 
-                   class="block w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
-                   Accepter l'invitation
-                </button>
+                    <!-- Accept -->
+                    <button
+                        class="block w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                        Accepter l'invitation
+                    </button>
 
-                <!-- Decline -->
-                <a href="decline.php?token=abc123"
-                   class="block text-gray-400 text-sm hover:underline">
-                   Décliner
-                </a>
+                    <!-- Decline -->
+                    <a href="decline.php?token=abc123" class="block text-gray-400 text-sm hover:underline">
+                        Décliner
+                    </a>
 
-            </div>
+                </div>
             </form>
         </div>
     </div>
 
 </body>
+
 </html>
