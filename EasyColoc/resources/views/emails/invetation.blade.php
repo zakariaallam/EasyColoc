@@ -11,6 +11,7 @@
 
 <body class="bg-gray-100 flex items-center justify-center h-screen">
 
+
     <div class="text-center">
 
         <!-- Logo -->
@@ -20,6 +21,11 @@
 
         <!-- Card -->
         <div class="bg-white p-8 rounded-2xl shadow-md w-80">
+            @if (session('error'))
+                <div class="bg-red-100 text-red-700 p-3 rounded mb-6">
+                    {{ session('error') }}
+                </div>
+            @endif
 
             <!-- Icon -->
             <div class="w-14 h-14 mx-auto bg-indigo-500 text-white flex items-center justify-center rounded-xl mb-4">
@@ -37,7 +43,7 @@
             </p>
 
             <p class="text-indigo-600 font-medium">
-                coloc 1
+                {{ $colocationName }}
             </p>
 
             <!-- Buttons -->
@@ -52,7 +58,7 @@
                     </button>
 
                     <!-- Decline -->
-                    <a href="decline.php?token=abc123" class="block text-gray-400 text-sm hover:underline">
+                    <a href="{{ route('colocation') }}" class="block text-gray-400 text-sm hover:underline">
                         Décliner
                     </a>
 

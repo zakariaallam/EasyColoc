@@ -17,7 +17,12 @@ class InvitationsController extends Controller
     
     public function index($token)
     {
-        return view('emails.invetation',compact('token'));
+        $invitation = invitations::where('token',$token)->firstOrFail();
+        if(!$invitation){
+         return back()->with('error','invitation fail');
+      }
+      $colocationName = $invitation->colocation->titel;
+        return view('emails.invetation',compact('token','colocationName'));
     }
 
    
@@ -28,7 +33,11 @@ class InvitationsController extends Controller
         ]);
         $user= User::where('email',$request->email)->first();
 
-        $incolocation = Adhesion::where('user_id',$user->id)->whereNull('left_at')->exists();
+        $incolocation = false;
+        if($user){
+            $incolocation = Adhesion::where('user_id',$user->id??0)->whereNull('left_at')->exists();
+        }
+
         if($incolocation){
             return back()->with('error','this email is alredy in colocation');
         }
@@ -51,6 +60,10 @@ class InvitationsController extends Controller
       $invitation = invitations::where('token',$token)->firstOrFail();
       if(!$invitation){
          return back()->with('error','invitation fail');
+      }
+
+      if($invitation->email != Auth::user()->email){
+         return back()->with('error','email invitation incorect');
       }
 
       $colocation = $invitation->colocation;

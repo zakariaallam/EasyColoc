@@ -138,7 +138,7 @@
                     @foreach ($colocation->depensers as $depenser)
                         @foreach ($depenser->apayers as $apayer)
                             @if ($depenser->user_id != $apayer->user_id && $apayer->status == 'pending' && $apayer->user_id == auth()->id())
-                                <div class="bg-gray-100 p-4 rounded flex justify-between items-center">
+                                <div class="bg-gray-100 p-4 mt-1 rounded flex justify-between items-center">
 
                                     <span class="text-sm">{{ $depenser->user->first_name }} ➜
                                         {{ $apayer->user->first_name }}</span>
@@ -147,6 +147,13 @@
                                         {{ $apayer->montant }}
                                     </span>
 
+                                    <form action="{{ route('stripe.pay',$apayer) }}" method="POST">
+                                        @csrf
+                                    <button
+                                        class="bg-green-400 hover:bg-green-600 text-white font-semibold px-4 py-1 rounded-lg shadow transition duration-200">
+                                        Pay
+                                    </button>
+                                    </form>
                                 </div>
                             @endif
                         @endforeach
@@ -180,7 +187,8 @@
                                     </div>
                                 </div>
 
-                                <span class="text-red-300">-1</span>
+                                <span
+                                    class="text-red-300">{{ auth()->user()->reputations()->sum('reputation') }}</span>
 
                             </div>
                         @endif

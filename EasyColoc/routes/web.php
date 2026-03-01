@@ -5,7 +5,9 @@ use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ColocationController;
 use App\Http\Controllers\DepenserController;
 use App\Http\Controllers\InvitationsController;
+use App\Http\Controllers\PaiementsController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Paiements;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,7 +29,7 @@ Route::post('/colocation',[ColocationController::class,'store'])->middleware(['a
 Route::post('/colocation/{colocation}',[ColocationController::class,'update'])->middleware(['auth', 'verified'])->name('colocation.quitter');
 
 // Invitation 
-Route::get('invitation/{token}',[InvitationsController::class,'index']);
+Route::get('invitation/{token}',[InvitationsController::class,'index'])->middleware(['auth', 'verified']);
 Route::post('invitation/{id}',[InvitationsController::class,'sendInvitation'])->middleware(['auth', 'verified'])->name('send.invitation');
 Route::post('invitation/accept/{token}',[InvitationsController::class,'Invitationaccept'])->middleware(['auth', 'verified'])->name('invitation.accept');
 
@@ -40,5 +42,10 @@ Route::post('categorie/{id}',[CategorieController::class,'store'])->middleware([
 
 // admin 
 Route::get('admin',[AdhesionController::class,'index'])->middleware(['auth', 'verified'])->name('admin.dashboard');
+
+// Paiements
+Route::post('/stripe/pay/{apayer}', [PaiementsController::class, 'store'])->name('stripe.pay');
+Route::get('/stripe/success/{apayer}', [PaiementsController::class, 'success'])->name('stripe.success');
+Route::get('/stripe/cancel', [PaiementsController::class, 'cancel'])->name('stripe.cancel');
 
 require __DIR__.'/auth.php';

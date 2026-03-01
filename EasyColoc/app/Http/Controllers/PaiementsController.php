@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Apayer;
 use App\Models\Paiements;
 use Illuminate\Http\Request;
-
+use Stripe;
+use Stripe\Checkout\Session;
 class PaiementsController extends Controller
 {
     /**
@@ -26,40 +28,42 @@ class PaiementsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Apayer $apayer)
     {
-        //
+        // \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+        $session = Session::create([
+            'line_items' => [[
+                'price_data' => [
+                    'currency' => 'usd',
+                    'product_data' => [
+                        'name' => $apayer->depenser->titel
+                    ],
+                    'unit_amount' => $apayer->montant *100,
+                ],
+                'quantity' => 1
+            ]],
+            'mode' => 'payment',
+            'success_url' => route('stripe.success',['apayer' => $apayer],true),
+            'cancel_url' => route('stripe.cancel',['apayer' => $apayer],true),
+
+        ]); 
+
+        return redirect($session->url); 
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Paiements $paiements)
-    {
-        //
-    }
+   public function success(Apayer $apayer){
+      Paiements::create([
+        'apayer_id' => $apayer->id,
+        'amount' => $apayer->montant
+      ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Paiements $paiements)
-    {
-        //
-    }
+      $apayer->status = 'done';
+      $apayer->save();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Paiements $paiements)
-    {
-        //
-    }
+      return redirect()->route('colocation.show',$apayer->depenser->colocation)->with('success','Paiement réussi');
+   }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Paiements $paiements)
-    {
-        //
-    }
+   public function cancel(Apayer $apayer){
+     return redirect()->route('colocation.show',$apayer->depenser->colocation)->with('error','Paiement annulé');
+   }
 }

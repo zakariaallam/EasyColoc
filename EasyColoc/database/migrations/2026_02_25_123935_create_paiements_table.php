@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('paiements', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('apayer_id')->constrained();
             $table->double('amount');
             $table->timestamps();
         });

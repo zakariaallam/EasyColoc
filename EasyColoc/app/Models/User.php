@@ -62,4 +62,7 @@ class User extends Authenticatable
     public function Depensers(){
         return $this->hasMany(Depenser::class);
     }
+    public function reputations(){
+        return $this->hasMany(Reputation::class);
+    }
 }

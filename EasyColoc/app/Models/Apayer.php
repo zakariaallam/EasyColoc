@@ -16,4 +16,10 @@ class apayer extends Model
     public function depenser(){
         return $this->belongsTo(Depenser::class);
     }
+
+    public function paiements(){
+        return $this->hasMany(Paiements::class);
+    }
+
+
 }

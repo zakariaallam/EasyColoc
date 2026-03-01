@@ -12,7 +12,7 @@
             <div class="bg-white p-6 rounded-xl shadow flex items-center justify-between">
                 <div>
                     <p class="text-gray-500">Mon score réputation</p>
-                    <h2 class="text-3xl font-bold">0</h2>
+                    <h2 class="text-3xl font-bold">{{ auth()->user()->reputations()->sum('reputation') }}</h2>
                 </div>
                 <div class="bg-green-100 p-3 rounded-full">
                     💳
@@ -31,8 +31,6 @@
 
         </div>
 
-        <!-- Content -->
-        <div class="grid grid-cols-3 gap-6">
 
             <!-- LEFT -->
             <div class="col-span-2">
@@ -101,113 +99,12 @@
 
                 </div>
 
-            </div>
-
-            <!-- RIGHT SIDEBAR -->
-            <div class="space-y-6">
-
-                <!-- Members -->
-                <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-5 rounded-xl shadow">
-
-                    <div class="flex justify-between mb-2">
-                        <h3 class="font-bold">Membres de la coloc</h3>
-                        <span class="text-xs bg-white text-blue-800 px-2 py-1 rounded">ACTIFS</span>
-                    </div>
-
-                    <p class="text-sm">total (Owner) in colocation</p>
-
-                    <p class="text-right text-green-400 font-bold mt-2">{{ $totalColocationIsOwner }}</p>
-
-                </div>
-
-                <!-- Categories -->
-                {{-- <div class="bg-white p-5 rounded-xl shadow">
-
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="font-bold">Catégories</h3>
-
-                    <button onclick="openModal()" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
-                        + Ajouter
-                    </button>
-                </div> --}}
-
-                <!-- List -->
-                {{-- <div class="space-y-3">
-                    <div class="flex justify-between items-center">
-                        <span>🏷 cat</span>
-                        <button class="text-red-500">🗑</button>
-                    </div>
-
-                    <div class="flex justify-between items-center">
-                        <span>🏷 Courses</span>
-                        <button class="text-red-500">🗑</button>
-                    </div>
-
-                    <div class="flex justify-between items-center">
-                        <span>🏷 Electricité</span>
-                        <button class="text-red-500">🗑</button>
-                    </div>
-
-                    <div class="flex justify-between items-center">
-                        <span>🏷 Internet</span>
-                        <button class="text-red-500">🗑</button>
-                    </div>
-
-                    <div class="flex justify-between items-center">
-                        <span>🏷 Loyer</span>
-                        <button class="text-red-500">🗑</button>
-                    </div>
-
-                </div> --}}
-
-            </div>
+            
 
         </div>
 
     </div>
 
     </div>
-    <!-- MODAL BACKDROP -->
-    <div id="expenseModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
-
-        <!-- MODAL -->
-        <div class="bg-white w-full max-w-xl rounded-2xl shadow-lg p-6 relative">
-
-            <!-- TITLE -->
-            <h2 class="text-2xl font-bold mb-6">Nouvelle dépense</h2>
-
-            <!-- FORM -->
-            <form action="{{ route('categorie.store') }}" method="POST">
-                @csrf
-
-                <!-- TITLE -->
-                <div class="mb-4">
-                    <label class="block text-sm mb-1">Categorie Name</label>
-                    <input type="text" name="title" class="w-full border rounded p-2"
-                        placeholder="facture internet">
-                </div>
-
-                <!-- ACTIONS -->
-                <div class="flex justify-end gap-3">
-
-                    <button type="button" onclick="closeModal()" class="text-gray-500">
-                        Annuler
-                    </button>
-
-                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
-                        Enregistrer la dépense
-                    </button>
-
-                </div>
-
-            </form>
-
-            <!-- CLOSE ICON -->
-            <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-400">
-                ✕
-            </button>
-
-        </div>
-
-    </div>
+   
 </x-app-layout>
